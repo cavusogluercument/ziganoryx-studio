@@ -153,3 +153,7 @@ Dashboard includes a project manager for creating, listing, viewing metadata and
 Media bytes and metadata are stored transactionally in SQLite BLOBs (20 MiB per asset). `/media` supports raw PNG, JPEG and MP3 upload and listing; `/media/{id}` supports download and deletion. MIME allowlisting is not full file validation. Frontend migration, project links, quotas and authentication are pending. Keep this prototype local.
 
 Image and Voice Studio now attempt to save generated media to SQLite via the media API. Media Library lists, downloads and deletes persistent media; legacy browser images remain accessible separately. Automatic migration and persistent media thumbnails are pending. Failed saves retain the generated output for manual download.
+
+## Generation history
+
+The dashboard lists the latest 100 generation requests with engine, media kind, HTTP outcome, UTC timestamp and elapsed time. Prompts, exact model names and API keys are intentionally not recorded by this history component. History is best effort; a database write failure does not fail a generation. Retention limits and history deletion are pending.
