@@ -93,3 +93,7 @@ See [Architecture](docs/ARCHITECTURE.md). The current backend exposes health and
 ## License
 
 See the repository license file, if present.
+
+## Image generation and local media library
+
+The image workspace calls the local FastAPI backend. Set `OPENAI_API_KEY` in the backend process environment before starting it. Requests may incur charges. Generated PNGs are previewable and downloadable; the browser-local library retains up to 20 entries subject to storage quota. This is a local prototype, not a public deployment. Live provider calls and browser screenshots are not yet verified.
