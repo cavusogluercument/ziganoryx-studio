@@ -283,3 +283,32 @@ async def canvas_remove_background(request: Request):
         raise HTTPException(503, "Install optional background removal dependencies")
     except (ValueError, OSError):
         raise HTTPException(422, "Invalid image or model unavailable")
+
+from canvas_ai import edit_image
+import base64
+import binascii
+import json
+
+@app.post("/canvas/ai-edit")
+async def canvas_ai_edit(request: Request):
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > 24 * 1024 * 1024:
+            raise HTTPException(413, "Request too large")
+        raw.extend(chunk)
+    try:
+        payload = json.loads(raw)
+        prompt = payload["prompt"]
+        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 4000:
+            raise ValueError("Invalid prompt")
+        image, mask = (base64.b64decode(payload[k], validate=True) for k in ("image", "mask"))
+        if any(len(x)>8*1024*1024 or not x.startswith(bytes.fromhex("89504e470d0a1a0a")) for x in (image, mask)):
+            raise ValueError("PNG inputs required, max 8 MiB each")
+    except (ValueError, KeyError, TypeError, binascii.Error):
+        raise HTTPException(422, "Invalid image edit request")
+    try:
+        return await edit_image(image, mask, prompt)
+    except RuntimeError:
+        raise HTTPException(503, "Image provider not configured")
+    except httpx.HTTPError:
+        raise HTTPException(502, "Image edit provider failed")
