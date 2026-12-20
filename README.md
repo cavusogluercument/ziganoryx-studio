@@ -279,3 +279,7 @@ Build with `docker build -t ziganoryx-studio:local .` and run with `docker run -
 ### Docker Compose
 
 Run `docker compose up --build -d --wait` from the repository root, then open http://127.0.0.1:8000. Use `docker compose ps` for status, `docker compose logs -f studio` for logs and `docker compose down` to stop. The named volume preserves project and media data; `docker compose down -v` deletes that data. Cloud credentials are inherited from the shell or a private root `.env` file. Never commit credentials. Compose currently runs only the studio service, not GPU inference engines. Docker smoke tests are configured in GitHub Actions; results pending.
+
+### Environment configuration
+
+For Compose, copy `.env.example` to `.env` and edit privately. Native Windows launch inherits process environment variables; it does not parse `.env`. Run `python backend/config_check.py` in that same shell to inspect redacted readiness flags. For a running Compose container use `docker compose exec studio python config_check.py`. These checks verify presence and local file existence only, not provider credentials or model compatibility. Keep secrets outside Git; local data, environment variants and common model weights are ignored.
