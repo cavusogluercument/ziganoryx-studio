@@ -287,3 +287,7 @@ For Compose, copy `.env.example` to `.env` and edit privately. Native Windows la
 ### Local GPU diagnostics
 
 Run `python backend/gpu_diagnostics.py` for NVIDIA driver and VRAM diagnostics and optional PyTorch CUDA detection. See [Local GPU setup](docs/LOCAL_GPU.md) for native Windows ComfyUI and Ollama configuration. The script is read-only; no GPU software is installed automatically. Live RTX 4060 testing remains pending.
+
+### Desktop preview
+
+Start the Compose deployment first (`docker compose up --build -d --wait`). Then run `cd desktop`, `npm install`, and `npm start`. The Electron shell opens the local studio at port 8000 in a dedicated window, with Node integration disabled, sandbox enabled and external navigation blocked. This is a desktop preview, not a standalone backend or installer. Desktop runtime and media permission behavior remain unverified.
