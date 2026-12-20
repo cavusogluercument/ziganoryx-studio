@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 const browser = await chromium.launch({headless:true});
 try {
- const page = await browser.newPage();
+ const page = await browser.newPage({baseURL:'http://127.0.0.1:5173'});
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:5173');
