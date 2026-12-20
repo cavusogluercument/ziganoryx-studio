@@ -230,3 +230,13 @@ async def motion_video(job: str):
         return Response(await motion_download(job), media_type="video/mp4", headers={"X-Content-Type-Options":"nosniff"})
     except (ValueError, KeyError, httpx.HTTPError):
         raise HTTPException(502, "Video unavailable")
+
+@app.post("/motion/jobs/{job}/save", status_code=201)
+async def motion_save(job: str):
+    try:
+        content = await motion_download(job)
+        if len(content) > 20 * 1024 * 1024:
+            raise HTTPException(413, "Video exceeds library limit of 20 MiB")
+        return await run_in_threadpool(save_media, "Motion " + job, "video/mp4", content)
+    except (ValueError, KeyError, httpx.HTTPError):
+        raise HTTPException(502, "Video could not be saved")
