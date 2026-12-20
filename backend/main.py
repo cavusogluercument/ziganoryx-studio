@@ -260,3 +260,9 @@ async def motion_image_submit(request: Request, prompt: str):
         raise HTTPException(503, "Image-to-video workflow is not configured")
     except (ValueError, KeyError, OSError, httpx.HTTPError):
         raise HTTPException(502, "Image-to-video submission failed")
+
+from motion import video_profiles
+
+@app.get("/motion/profiles")
+def motion_profiles():
+    return video_profiles()
