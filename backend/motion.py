@@ -76,3 +76,16 @@ async def submit_image_motion(image, prompt):
         response = await client.post("/prompt", json={"prompt":workflow})
         response.raise_for_status()
         return {"id":str(UUID(response.json()["prompt_id"]))}
+
+
+def video_profiles():
+    profiles = []
+    for mode, prefix, required in (("text-to-video", "COMFYUI_VIDEO", ("PROMPT_NODE",)), ("image-to-video", "COMFYUI_I2V", ("PROMPT_NODE","IMAGE_NODE"))):
+        configured = False
+        try:
+            workflow = json.loads(Path(os.environ[prefix+"_WORKFLOW"]).read_text(encoding="utf-8"))
+            configured = all(isinstance(workflow[os.environ[prefix+"_"+key]]["inputs"].get("image" if key=="IMAGE_NODE" else "text"), str) for key in required)
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        profiles.append({"id":mode,"label":os.getenv(prefix+"_LABEL",mode)[:100],"configured":configured})
+    return profiles
