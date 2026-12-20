@@ -179,3 +179,7 @@ Configure `COMFYUI_I2V_WORKFLOW`, `COMFYUI_I2V_PROMPT_NODE`, and `COMFYUI_I2V_IM
 ### Video workflow profiles
 
 GET `/motion/profiles` checks the two administrator-configured workflow files and expected input nodes. Optional `COMFYUI_VIDEO_LABEL` and `COMFYUI_I2V_LABEL` identify the workflows in the UI. Configuration checks do not verify installed checkpoints, GPU compatibility or inference. One workflow per mode is supported; switching among multiple models within a mode is not yet implemented.
+
+## Canvas Studio editing
+
+Canvas supports proportional center crop (25–100%), output scale (25–200%, capped at 4096 pixels on the longest side), horizontal flip, rotation, brightness, contrast, grayscale and PNG export to the persistent media library. Editing runs in the browser. Arbitrary crop rectangles, layers, undo and AI editing remain pending.
