@@ -166,7 +166,11 @@ _GENERATION_ROUTES = {"/images/generate": ("openai", "image"), "/speech/generate
 
 @app.middleware("http")
 async def generation_history(request: Request, call_next):
-    route = _GENERATION_ROUTES.get(request.url.path) if request.method == "POST" else None
+    path = request.scope.get("path", "")
+    root = request.scope.get("root_path", "").rstrip("/")
+    if root and path.startswith(root + "/"):
+        path = path[len(root):]
+    route = _GENERATION_ROUTES.get(path) if request.method == "POST" else None
     if not route:
         return await call_next(request)
     start = monotonic()
