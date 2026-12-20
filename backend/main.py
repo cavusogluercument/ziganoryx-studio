@@ -240,3 +240,23 @@ async def motion_save(job: str):
         return await run_in_threadpool(save_media, "Motion " + job, "video/mp4", content)
     except (ValueError, KeyError, httpx.HTTPError):
         raise HTTPException(502, "Video could not be saved")
+
+from motion import submit_image_motion
+
+@app.post("/motion/image-jobs", status_code=202)
+async def motion_image_submit(request: Request, prompt: str):
+    if not prompt.strip() or len(prompt) > 4000:
+        raise HTTPException(422, "Invalid prompt")
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > 10 * 1024 * 1024:
+            raise HTTPException(413, "Image exceeds 10 MiB")
+        data.extend(chunk)
+    if not data.startswith(bytes.fromhex("89504e470d0a1a0a")):
+        raise HTTPException(415, "PNG required")
+    try:
+        return await submit_image_motion(bytes(data), prompt)
+    except RuntimeError:
+        raise HTTPException(503, "Image-to-video workflow is not configured")
+    except (ValueError, KeyError, OSError, httpx.HTTPError):
+        raise HTTPException(502, "Image-to-video submission failed")
