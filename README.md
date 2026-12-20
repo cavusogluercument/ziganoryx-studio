@@ -187,3 +187,7 @@ Canvas supports proportional center crop (25–100%), output scale (25–200%, c
 ### Canvas edit history
 
 Undo and redo retain up to 50 previous parameter states in memory. New edits discard redo states; reset is undoable; loading another image clears history. Slider changes are recorded individually. History is not persisted across sessions and does not reverse saved media.
+
+### Canvas overlay layers
+
+Add up to five centered image overlays (2 MiB and 16 megapixels per layer). Visibility, opacity, ordering and removal are included in undo/redo. Export flattens the composition to PNG. Base-image adjustments do not affect overlays. Independent positioning, masks, blend modes and editable project persistence are pending.
