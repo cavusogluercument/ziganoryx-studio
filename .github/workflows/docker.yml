@@ -1,0 +1,29 @@
+name: Docker smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - Dockerfile
+      - compose.yaml
+      - .dockerignore
+      - deploy/**
+      - backend/**
+      - frontend/**
+      - .github/workflows/docker.yml
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose up --build -d --wait --wait-timeout 120
+      - run: |
+          curl --fail http://127.0.0.1:8000/
+          curl --fail http://127.0.0.1:8000/api/health
+          curl --fail http://127.0.0.1:8000/api/projects
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v
