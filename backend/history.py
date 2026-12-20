@@ -14,3 +14,11 @@ def recent():
     with connection() as db:
         init(db)
         return [dict(r) for r in db.execute("SELECT * FROM generation_history ORDER BY created_at DESC LIMIT 100")]
+
+
+def analytics():
+    with connection() as db:
+        init(db)
+        totals = dict(db.execute("SELECT count(*) AS total, coalesce(sum(status='succeeded'),0) AS succeeded, coalesce(sum(status='failed'),0) AS failed, coalesce(avg(duration_ms),0) AS average_ms FROM generation_history").fetchone())
+        engines = [dict(r) for r in db.execute("SELECT engine, count(*) AS total, sum(status='succeeded') AS succeeded, avg(duration_ms) AS average_ms FROM generation_history GROUP BY engine ORDER BY total DESC, engine")]
+        return {"totals": totals, "engines": engines}
