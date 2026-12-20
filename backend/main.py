@@ -55,3 +55,19 @@ async def speech(request: SpeechRequest):
         raise HTTPException(503, "Speech provider is not configured")
     except httpx.HTTPError:
         raise HTTPException(502, "Speech provider request failed")
+
+from providers import generate_content
+
+class ContentRequest(BaseModel):
+    platform: Literal["YouTube", "Instagram", "TikTok", "LinkedIn"]
+    topic: str = Field(min_length=1, max_length=2000)
+    audience: str = Field(default="", max_length=1000)
+
+@app.post("/content/generate")
+async def content_plan(request: ContentRequest):
+    try:
+        return await generate_content(request.platform, request.topic, request.audience)
+    except RuntimeError:
+        raise HTTPException(503, "Text provider is not configured")
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+        raise HTTPException(502, "Text provider request failed")
