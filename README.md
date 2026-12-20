@@ -116,3 +116,7 @@ For configuration readiness run `python backend/config_check.py`; for GPU diagno
 - [API reference](docs/API.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Contributing](CONTRIBUTING.md)
+
+## Product and launch materials
+
+[Product overview](docs/PRODUCT_OVERVIEW.md) · [Alpha launch kit](docs/LAUNCH.md) · [Brand identity](docs/BRAND.md)
