@@ -42,43 +42,61 @@ Copy `.env.example` to a private `.env` for Compose cloud configuration. Native 
 
 ## Studio screenshot gallery
 
-Real Chromium captures of the running application. The original nine dark-theme screenshots were published successfully; the updated dual-theme capture is configured but its publication is pending. [Capture workflow](https://github.com/cavusogluercument/ziganoryx-studio/actions/workflows/screenshots.yml) · [Screenshot directory](docs/screenshots/)
+Real Chromium captures of the running application. The original nine dark-theme screenshots were published successfully; the updated dual-theme capture and publication passed in [run 50574943395](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50574943395). [Capture workflow](https://github.com/cavusogluercument/ziganoryx-studio/actions/workflows/screenshots.yml) · [Screenshot directory](docs/screenshots/)
 
 ### Dashboard
 
 ![Dashboard](docs/screenshots/01-dashboard.png)
 
+[Light theme](docs/screenshots/01-dashboard-light.png)
+
 ### Image Studio
 
 ![Image Studio](docs/screenshots/02-image-studio.png)
+
+[Light theme](docs/screenshots/02-image-studio-light.png)
 
 ### Motion Studio
 
 ![Motion Studio](docs/screenshots/03-motion-studio.png)
 
+[Light theme](docs/screenshots/03-motion-studio-light.png)
+
 ### Canvas Studio
 
 ![Canvas Studio](docs/screenshots/04-canvas-studio.png)
+
+[Light theme](docs/screenshots/04-canvas-studio-light.png)
 
 ### Voice Studio
 
 ![Voice Studio](docs/screenshots/05-voice-studio.png)
 
+[Light theme](docs/screenshots/05-voice-studio-light.png)
+
 ### Creator Studio
 
 ![Creator Studio](docs/screenshots/06-creator-studio.png)
+
+[Light theme](docs/screenshots/06-creator-studio-light.png)
 
 ### Media Library
 
 ![Media Library](docs/screenshots/07-media-library.png)
 
+[Light theme](docs/screenshots/07-media-library-light.png)
+
 ### Local AI
 
 ![Local AI](docs/screenshots/08-local-ai.png)
 
+[Light theme](docs/screenshots/08-local-ai-light.png)
+
 ### Settings
 
 ![Settings](docs/screenshots/09-settings.png)
+
+[Light theme](docs/screenshots/09-settings-light.png)
 
 ## Architecture
 
@@ -120,3 +138,7 @@ For configuration readiness run `python backend/config_check.py`; for GPU diagno
 ## Product and launch materials
 
 [Product overview](docs/PRODUCT_OVERVIEW.md) · [Alpha launch kit](docs/LAUNCH.md) · [Brand identity](docs/BRAND.md)
+
+## Release
+
+[Changelog](CHANGELOG.md) · [Releases](https://github.com/cavusogluercument/ziganoryx-studio/releases) · [Release audit](docs/RELEASE_AUDIT.md). The alpha installer is unsigned and requires a separately running Compose backend.
