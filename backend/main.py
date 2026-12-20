@@ -32,3 +32,9 @@ async def images(request: ImageRequest):
         raise HTTPException(503, "Image provider is not configured")
     except httpx.HTTPError:
         raise HTTPException(502, "Image provider request failed")
+
+from local_ai import local_status
+
+@app.get('/local/status')
+async def local_services():
+    return await local_status()
