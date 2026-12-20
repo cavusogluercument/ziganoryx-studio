@@ -192,3 +192,9 @@ def media_project(media_id: str, request: MediaProjectRequest):
     if not assign_project(media_id, request.project_id):
         raise HTTPException(404, "Media or project not found")
     return Response(status_code=204)
+
+from history import analytics
+
+@app.get("/analytics")
+def generation_analytics():
+    return analytics()
