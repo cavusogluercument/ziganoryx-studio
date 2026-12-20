@@ -199,3 +199,7 @@ From backend install `pip install -r requirements-background.txt`. The CPU rembg
 ### Experimental AI inpainting and outpainting
 
 Canvas AI uses OpenAI image edits with a rectangular transparent mask or centered expanded border, 1024×1024 output, and a configured `OPENAI_API_KEY`. Image and prompt leave the local machine; provider charges may apply. Results are separate media assets. Mask coordinates refer to the square output, not the original image. No brush mask, local inference, full PNG decoding validation or verified provider run yet.
+
+### Local AI super resolution
+
+Install `pip install -r requirements-upscale.txt` from backend. Configure `ZIGANORYX_ESPCN_X2` and/or `ZIGANORYX_ESPCN_X4` with trusted matching ESPCN TensorFlow `.pb` model files. Models are not bundled or downloaded automatically. CPU inference supports 2× and 4×, up to 16 megapixels output and 10 MiB input. Alpha is resized using Lanczos rather than neural inference. Output is a separate PNG asset; GPU and live inference remain unverified.
