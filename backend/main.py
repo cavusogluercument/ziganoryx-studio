@@ -181,3 +181,14 @@ async def generation_history(request: Request, call_next):
 @app.get("/history")
 def generation_history_list():
     return recent()
+
+from media import assign_project
+
+class MediaProjectRequest(BaseModel):
+    project_id: str | None = Field(default=None, max_length=100)
+
+@app.put("/media/{media_id}/project", status_code=204)
+def media_project(media_id: str, request: MediaProjectRequest):
+    if not assign_project(media_id, request.project_id):
+        raise HTTPException(404, "Media or project not found")
+    return Response(status_code=204)
