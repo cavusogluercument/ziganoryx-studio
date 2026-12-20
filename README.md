@@ -255,3 +255,7 @@ The [Capture studio screenshots workflow](https://github.com/cavusogluercument/z
 ### Local security boundary
 
 The API is intended for loopback-only single-user use. Host and browser mutation Origin checks restrict the default local ports 5173 and 8000; custom deployments need explicit configuration changes. Media uploads check basic file signatures, not complete decoding or malware scanning. These controls are not authentication; do not expose the backend to the internet. Responses disable caching and MIME sniffing.
+
+### Database backup and recovery
+
+From `backend`, run `python backup.py` to create a timestamped SQLite snapshot under `data/backups`. Verify a snapshot with `python backup.py --source PATH --verify`. For manual recovery, stop the backend, preserve the current database and any WAL/SHM sidecars separately, verify the snapshot, then copy it to the configured database path before restarting. Backups contain media and project data; protect them as private files. No automatic scheduling, retention or restore UI is implemented. Project deletion now removes link rows without deleting media; pre-existing orphan links are not migrated automatically.
