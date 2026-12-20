@@ -341,3 +341,6 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from security import LocalOriginMiddleware
 app.add_middleware(LocalOriginMiddleware)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver"])
+
+from observability import RequestDiagnostics
+app.add_middleware(RequestDiagnostics)
