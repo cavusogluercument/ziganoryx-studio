@@ -133,3 +133,7 @@ Voice Studio also supports OpenAI speech generation through `/speech/generate`, 
 ## AI content drafts
 
 Creator Studio can request editable editorial drafts through `/content/generate` using OpenAI. Configure `OPENAI_API_KEY` and optionally `OPENAI_TEXT_MODEL`. Generation replaces the current draft and may incur charges. Review generated content before publishing. Live provider calls are not verified.
+
+## Local editorial generation
+
+Creator Studio can select Ollama instead of OpenAI. Start Ollama on the backend host and install a compatible instruction model separately. Refresh installed models, select one, then generate a draft. Local inference uses hardware resources but does not call the OpenAI API. JSON output quality depends on the model. Physical hardware verification is pending.
