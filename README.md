@@ -295,3 +295,7 @@ Start the Compose deployment first (`docker compose up --build -d --wait`). Then
 ### Windows installer preview
 
 On Windows, run `npm install` and `npm run dist:win` inside `desktop` to build an x64 NSIS installer in `desktop/release`. The Windows installer workflow also uploads the EXE as an Actions artifact when successful. It installs the Electron shell and creates shortcuts, not Docker, the backend or AI models. Start the Compose studio separately before launching. Preview installers are unsigned; Windows may show a reputation warning. Build and installation validation are pending.
+
+### Distribution verification
+
+Verified CI runs: [backend and frontend](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50574023881), [Docker smoke](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50574237813), [core dependency audit](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50574071720). The first E2E run failed on a missing Playwright API base URL; a correction was committed and requires a fresh passing run. Windows installer and live GPU validation remain pending. These checks do not establish production security or optional dependency safety.
