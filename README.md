@@ -97,3 +97,7 @@ See the repository license file, if present.
 ## Image generation and local media library
 
 The image workspace calls the local FastAPI backend. Set `OPENAI_API_KEY` in the backend process environment before starting it. Requests may incur charges. Generated PNGs are previewable and downloadable; the browser-local library retains up to 20 entries subject to storage quota. This is a local prototype, not a public deployment. Live provider calls and browser screenshots are not yet verified.
+
+## Motion workspace
+
+Prepare a video brief with scene prompt, aspect ratio, duration and camera movement. Export the brief as JSON. Video rendering is not connected yet.
