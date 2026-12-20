@@ -4,7 +4,7 @@
 
 An independent AI creative studio inspired by the Zigana mountains of the Black Sea region.
 
-**Status: early development (v0.1.0).** Provider integrations and desktop builds are not yet implemented.
+**Status: early development (v0.1.0).** A React application shell is available. Provider integrations and desktop builds are not yet implemented.
 
 ## Modules
 
@@ -24,39 +24,39 @@ An independent AI creative studio inspired by the Zigana mountains of the Black 
 
 ### Dashboard
 
-Overview and recent projects. Actual application screenshot pending implementation and capture.
+Overview and recent projects. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Image
 
-Text to image and references. Actual application screenshot pending implementation and capture.
+Text to image and references. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Motion
 
-Video generation. Actual application screenshot pending implementation and capture.
+Video generation. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Canvas
 
-Image editing. Actual application screenshot pending implementation and capture.
+Image editing. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Voice
 
-Speech and audio. Actual application screenshot pending implementation and capture.
+Speech and audio. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Creator
 
-Content planning. Actual application screenshot pending implementation and capture.
+Content planning. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Library
 
-Media assets. Actual application screenshot pending implementation and capture.
+Media assets. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Local AI
 
-Local inference. Actual application screenshot pending implementation and capture.
+Local inference. Initial interface shell available; actual screenshot pending browser capture.
 
 ### Settings
 
-Provider configuration. Actual application screenshot pending implementation and capture.
+Provider configuration. Initial interface shell available; actual screenshot pending browser capture.
 
 ## Quick start
 
@@ -68,6 +68,16 @@ python -m uvicorn main:app --reload
 
 API documentation: http://127.0.0.1:8000/docs
 
+## Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local Vite URL shown in the terminal. All nine module routes are represented by interface views; generation is disabled until providers are integrated.
+
 ## Tests
 
 ```bash
@@ -78,7 +88,7 @@ python -m pytest
 
 ## Architecture
 
-See [Architecture](docs/ARCHITECTURE.md). The current backend exposes health and planned module endpoints. React, Tauri and AI provider integrations are planned.
+See [Architecture](docs/ARCHITECTURE.md). The current backend exposes health and planned module endpoints. The React shell is implemented in source; Tauri and AI provider integrations are planned.
 
 ## License
 
