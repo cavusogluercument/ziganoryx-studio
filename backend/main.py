@@ -136,10 +136,13 @@ async def media_upload(request: Request, name: str = "asset"):
         if len(data) + len(chunk) > 20 * 1024 * 1024:
             raise HTTPException(413, "Media exceeds 20 MiB")
         data.extend(chunk)
-    if not data or len(name) > 200:
+    if not data or not name.strip() or len(name) > 200:
         raise HTTPException(422, "Invalid media")
+    from security import valid_media_signature
+    if not valid_media_signature(mime, data):
+        raise HTTPException(415, "Media signature does not match declared type")
     from starlette.concurrency import run_in_threadpool
-    return await run_in_threadpool(save_media, name, mime, bytes(data))
+    return await run_in_threadpool(save_media, name.strip(), mime, bytes(data))
 
 @app.get("/media/{media_id}")
 def media_download(media_id: str):
@@ -333,3 +336,8 @@ async def canvas_upscale(request: Request, factor: int = 2):
         raise HTTPException(422, "Invalid image or output size")
     except Exception:
         raise HTTPException(502, "Super resolution inference failed")
+
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from security import LocalOriginMiddleware
+app.add_middleware(LocalOriginMiddleware)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver"])
