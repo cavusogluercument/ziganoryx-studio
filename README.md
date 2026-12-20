@@ -203,3 +203,7 @@ Canvas AI uses OpenAI image edits with a rectangular transparent mask or centere
 ### Local AI super resolution
 
 Install `pip install -r requirements-upscale.txt` from backend. Configure `ZIGANORYX_ESPCN_X2` and/or `ZIGANORYX_ESPCN_X4` with trusted matching ESPCN TensorFlow `.pb` model files. Models are not bundled or downloaded automatically. CPU inference supports 2× and 4×, up to 16 megapixels output and 10 MiB input. Alpha is resized using Lanczos rather than neural inference. Output is a separate PNG asset; GPU and live inference remain unverified.
+
+### Professional Canvas controls
+
+Saturation, sepia, blur and bottom-centered text/watermark with adjustable font size are included in edit history and flattened PNG exports. Ctrl/Cmd+Z undoes, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redoes outside editable fields. Filters affect the base image; text is drawn above overlays. Independent layer positioning and advanced typography remain pending.
