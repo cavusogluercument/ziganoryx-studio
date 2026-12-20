@@ -157,3 +157,7 @@ Image and Voice Studio now attempt to save generated media to SQLite via the med
 ## Generation history
 
 The dashboard lists the latest 100 generation requests with engine, media kind, HTTP outcome, UTC timestamp and elapsed time. Prompts, exact model names and API keys are intentionally not recorded by this history component. History is best effort; a database write failure does not fail a generation. Retention limits and history deletion are pending.
+
+## Project media links
+
+Persistent assets can be assigned to one existing project or unassigned from Media Library. The PUT `/media/{id}/project` endpoint validates both records. Deleting a project leaves its media intact and displayed as unassigned. Automatic project selection during generation is pending.
