@@ -141,3 +141,7 @@ Creator Studio can select Ollama instead of OpenAI. Start Ollama on the backend 
 ## Local image generation
 
 Image Studio supports a fixed ComfyUI checkpoint workflow on localhost:8188. Set `COMFYUI_CHECKPOINT` to an installed SDXL-compatible checkpoint filename. FLUX requires a separate workflow and is not supported by this adapter. Jobs are polled for up to approximately six minutes, excluding request latency; timeout does not cancel the remote job. GPU memory requirements depend on model and resolution. Live GPU verification is pending.
+
+## Persistent projects
+
+SQLite project metadata is stored in `data/studio.sqlite3` relative to the backend working directory (override with `ZIGANORYX_DB`). The API supports list, create and delete. This is a single-user local prototype; asset persistence and authentication are not implemented yet. Back up the database before deleting or moving it.
