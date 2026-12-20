@@ -109,3 +109,7 @@ Local PNG/JPEG/WebP editing with rotation, brightness, contrast, grayscale, rese
 ## Voice workspace
 
 Browser speech synthesis preview with system voice selection, speed, pitch, playback and stop controls. Voice availability and network behavior depend on the browser and OS. Audio file export and cloud voice providers are not implemented. Browser verification is pending.
+
+## Creator workspace
+
+Manual editorial planning for YouTube, Instagram, TikTok and LinkedIn. Edit topic, audience, title, script, description, hashtags and cover prompt; export as JSON. AI writing and social publishing are not connected. Browser verification is pending.
