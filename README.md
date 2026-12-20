@@ -161,3 +161,7 @@ The dashboard lists the latest 100 generation requests with engine, media kind, 
 ## Project media links
 
 Persistent assets can be assigned to one existing project or unassigned from Media Library. The PUT `/media/{id}/project` endpoint validates both records. Deleting a project leaves its media intact and displayed as unassigned. Automatic project selection during generation is pending.
+
+## AI analytics
+
+Dashboard metrics aggregate all recorded generation requests using GET `/analytics`: total, successful, failed, success rate, average latency and engine usage. Empty history shows zero counts and unavailable rates. No billing estimates are provided.
