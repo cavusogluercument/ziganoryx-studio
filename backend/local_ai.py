@@ -60,7 +60,7 @@ async def local_image(prompt, size):
             item = images[0]
             result = await client.get("/view", params={k: item[k] for k in ("filename", "subfolder", "type")})
             result.raise_for_status()
-            if not result.content.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+            if not result.content.startswith(bytes.fromhex("89504e470d0a1a0a")):
                 raise ValueError("Expected PNG output")
             return {"data": [{"b64_json": base64.b64encode(result.content).decode("ascii")}]}
         raise TimeoutError("Local image job timed out")
