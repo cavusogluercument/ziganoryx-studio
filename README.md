@@ -137,3 +137,7 @@ Creator Studio can request editable editorial drafts through `/content/generate`
 ## Local editorial generation
 
 Creator Studio can select Ollama instead of OpenAI. Start Ollama on the backend host and install a compatible instruction model separately. Refresh installed models, select one, then generate a draft. Local inference uses hardware resources but does not call the OpenAI API. JSON output quality depends on the model. Physical hardware verification is pending.
+
+## Local image generation
+
+Image Studio supports a fixed ComfyUI checkpoint workflow on localhost:8188. Set `COMFYUI_CHECKPOINT` to an installed SDXL-compatible checkpoint filename. FLUX requires a separate workflow and is not supported by this adapter. Jobs are polled for up to approximately six minutes, excluding request latency; timeout does not cancel the remote job. GPU memory requirements depend on model and resolution. Live GPU verification is pending.
