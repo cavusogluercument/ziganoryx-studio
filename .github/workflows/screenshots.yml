@@ -1,0 +1,48 @@
+name: Capture studio screenshots
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/screenshots.yml'
+      - 'frontend/scripts/screenshots.mjs'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r backend/requirements.txt
+      - run: npm install && npm run build && npm install --no-save playwright && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: |
+          (cd backend && uvicorn main:app --host 127.0.0.1 --port 8000 > /tmp/ziganoryx-api.log 2>&1) &
+          (cd frontend && npm run dev -- --host 127.0.0.1 > /tmp/ziganoryx-ui.log 2>&1) &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/health && curl -fsS http://127.0.0.1:5173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/ziganoryx-api.log /tmp/ziganoryx-ui.log
+          exit 1
+      - run: node frontend/scripts/screenshots.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-screenshots
+          path: docs/screenshots/*.png
+      - name: Publish screenshots on main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: capture real studio screenshots"
+            git push origin HEAD:main
+          fi
