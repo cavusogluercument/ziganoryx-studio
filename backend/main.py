@@ -38,3 +38,20 @@ from local_ai import local_status
 @app.get('/local/status')
 async def local_services():
     return await local_status()
+
+from fastapi.responses import Response
+from providers import generate_speech
+
+class SpeechRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    voice: Literal["alloy", "nova", "onyx", "shimmer"] = "alloy"
+
+@app.post("/speech/generate")
+async def speech(request: SpeechRequest):
+    try:
+        audio = await generate_speech(request.text, request.voice)
+        return Response(content=audio, media_type="audio/mpeg")
+    except RuntimeError:
+        raise HTTPException(503, "Speech provider is not configured")
+    except httpx.HTTPError:
+        raise HTTPException(502, "Speech provider request failed")
