@@ -117,3 +117,7 @@ Manual editorial planning for YouTube, Instagram, TikTok and LinkedIn. Edit topi
 ## Local AI diagnostics
 
 Check Ollama on localhost:11434 and ComfyUI on localhost:8188 from the backend host. Lists installed Ollama models and ComfyUI-reported devices/VRAM when available. Installation, CUDA setup and inference are not automated. Verification on physical GPU hardware is pending.
+
+## Settings
+
+Persistent light/dark theme and backend provider configuration status. API secrets remain in backend environment variables. A configured key is not proof of successful authentication. Language selection and model switching are planned.
