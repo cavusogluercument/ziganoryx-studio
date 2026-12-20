@@ -113,3 +113,7 @@ Browser speech synthesis preview with system voice selection, speed, pitch, play
 ## Creator workspace
 
 Manual editorial planning for YouTube, Instagram, TikTok and LinkedIn. Edit topic, audience, title, script, description, hashtags and cover prompt; export as JSON. AI writing and social publishing are not connected. Browser verification is pending.
+
+## Local AI diagnostics
+
+Check Ollama on localhost:11434 and ComfyUI on localhost:8188 from the backend host. Lists installed Ollama models and ComfyUI-reported devices/VRAM when available. Installation, CUDA setup and inference are not automated. Verification on physical GPU hardware is pending.
