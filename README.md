@@ -195,3 +195,7 @@ Add up to five centered image overlays (2 MiB and 16 megapixels per layer). Visi
 ### AI background removal (optional)
 
 From backend install `pip install -r requirements-background.txt`. The CPU rembg U2NetP model may download weights on first use. Canvas sends the flattened PNG (10 MiB / 16 megapixel limits) to the local backend and saves the transparent result as a separate media asset. Original canvas remains unchanged. No GPU acceleration or live inference verification yet.
+
+### Experimental AI inpainting and outpainting
+
+Canvas AI uses OpenAI image edits with a rectangular transparent mask or centered expanded border, 1024×1024 output, and a configured `OPENAI_API_KEY`. Image and prompt leave the local machine; provider charges may apply. Results are separate media assets. Mask coordinates refer to the square output, not the original image. No brush mask, local inference, full PNG decoding validation or verified provider run yet.
