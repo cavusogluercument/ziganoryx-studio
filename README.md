@@ -105,3 +105,7 @@ Prepare a video brief with scene prompt, aspect ratio, duration and camera movem
 ## Canvas workspace
 
 Local PNG/JPEG/WebP editing with rotation, brightness, contrast, grayscale, reset and PNG export. Files stay in the browser. Input limit: 20 MB; output dimensions capped at 4096 pixels per side. Cropping and AI editing are planned. Browser verification is pending.
+
+## Voice workspace
+
+Browser speech synthesis preview with system voice selection, speed, pitch, playback and stop controls. Voice availability and network behavior depend on the browser and OS. Audio file export and cloud voice providers are not implemented. Browser verification is pending.
