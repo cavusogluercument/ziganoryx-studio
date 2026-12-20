@@ -183,3 +183,7 @@ GET `/motion/profiles` checks the two administrator-configured workflow files an
 ## Canvas Studio editing
 
 Canvas supports proportional center crop (25–100%), output scale (25–200%, capped at 4096 pixels on the longest side), horizontal flip, rotation, brightness, contrast, grayscale and PNG export to the persistent media library. Editing runs in the browser. Arbitrary crop rectangles, layers, undo and AI editing remain pending.
+
+### Canvas edit history
+
+Undo and redo retain up to 50 previous parameter states in memory. New edits discard redo states; reset is undoable; loading another image clears history. Slider changes are recorded individually. History is not persisted across sessions and does not reverse saved media.
