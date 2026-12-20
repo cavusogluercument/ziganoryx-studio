@@ -9,3 +9,26 @@ def health():
 @app.get('/modules')
 def modules():
     return [{'id': name, 'status': 'planned'} for name in ['image', 'motion', 'canvas', 'voice', 'creator', 'library']]
+
+from typing import Literal
+from pydantic import BaseModel, Field
+from fastapi import HTTPException
+import httpx
+from providers import provider_status, generate_image
+
+class ImageRequest(BaseModel):
+    prompt: str = Field(min_length=1, max_length=4000)
+    size: Literal["1024x1024", "1536x1024", "1024x1536"] = "1024x1024"
+
+@app.get("/providers")
+def providers():
+    return provider_status()
+
+@app.post("/images/generate")
+async def images(request: ImageRequest):
+    try:
+        return await generate_image(request.prompt, request.size)
+    except RuntimeError:
+        raise HTTPException(503, "Image provider is not configured")
+    except httpx.HTTPError:
+        raise HTTPException(502, "Image provider request failed")
