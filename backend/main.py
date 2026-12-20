@@ -71,3 +71,15 @@ async def content_plan(request: ContentRequest):
         raise HTTPException(503, "Text provider is not configured")
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         raise HTTPException(502, "Text provider request failed")
+
+from local_ai import local_content
+
+class LocalContentRequest(ContentRequest):
+    model: str = Field(min_length=1, max_length=200)
+
+@app.post("/local/content/generate")
+async def local_content_plan(request: LocalContentRequest):
+    try:
+        return await local_content(request.platform, request.topic, request.audience, request.model)
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+        raise HTTPException(502, "Local model unavailable or invalid output")
