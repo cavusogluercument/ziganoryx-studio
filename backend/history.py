@@ -4,6 +4,7 @@ from uuid import uuid4
 
 def init(db):
     db.execute("CREATE TABLE IF NOT EXISTS generation_history (id TEXT PRIMARY KEY, engine TEXT NOT NULL, kind TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL, duration_ms INTEGER NOT NULL)")
+    db.execute("CREATE INDEX IF NOT EXISTS idx_history_created ON generation_history(created_at DESC)")
 
 def record(engine, kind, status, duration_ms):
     with connection() as db:
