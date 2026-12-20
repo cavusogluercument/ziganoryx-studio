@@ -266,3 +266,20 @@ from motion import video_profiles
 @app.get("/motion/profiles")
 def motion_profiles():
     return video_profiles()
+
+from background import remove_background
+
+@app.post("/canvas/remove-background")
+async def canvas_remove_background(request: Request):
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > 10 * 1024 * 1024:
+            raise HTTPException(413, "Image exceeds 10 MiB")
+        data.extend(chunk)
+    try:
+        result = await run_in_threadpool(remove_background, bytes(data))
+        return Response(result, media_type="image/png")
+    except ImportError:
+        raise HTTPException(503, "Install optional background removal dependencies")
+    except (ValueError, OSError):
+        raise HTTPException(422, "Invalid image or model unavailable")
