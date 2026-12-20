@@ -275,3 +275,7 @@ Install Python 3.12 and Node.js 22, clone the repository, then run `powershell -
 ## Docker local deployment
 
 Build with `docker build -t ziganoryx-studio:local .` and run with `docker run --rm -p 127.0.0.1:8000:8000 -v ziganoryx-data:/data ziganoryx-studio:local`. Open http://127.0.0.1:8000. The image serves the compiled frontend and API from one port and runs as a non-root user. Pass cloud provider credentials through runtime environment variables, never build arguments. Local ComfyUI/Ollama loopback endpoints inside the container do not reach host services; GPU and host integration are not yet supported. Docker build and runtime verification are pending. Do not publish the port on public interfaces.
+
+### Docker Compose
+
+Run `docker compose up --build -d --wait` from the repository root, then open http://127.0.0.1:8000. Use `docker compose ps` for status, `docker compose logs -f studio` for logs and `docker compose down` to stop. The named volume preserves project and media data; `docker compose down -v` deletes that data. Cloud credentials are inherited from the shell or a private root `.env` file. Never commit credentials. Compose currently runs only the studio service, not GPU inference engines. Docker smoke tests are configured in GitHub Actions; results pending.
