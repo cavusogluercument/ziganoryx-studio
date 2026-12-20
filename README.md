@@ -259,3 +259,7 @@ The API is intended for loopback-only single-user use. Host and browser mutation
 ### Database backup and recovery
 
 From `backend`, run `python backup.py` to create a timestamped SQLite snapshot under `data/backups`. Verify a snapshot with `python backup.py --source PATH --verify`. For manual recovery, stop the backend, preserve the current database and any WAL/SHM sidecars separately, verify the snapshot, then copy it to the configured database path before restarting. Backups contain media and project data; protect them as private files. No automatic scheduling, retention or restore UI is implemented. Project deletion now removes link rows without deleting media; pre-existing orphan links are not migrated automatically.
+
+### Request diagnostics
+
+The API adds a unique `X-Request-ID` to responses and logs route templates, method, status and duration via the Uvicorn error logger. Unexpected errors before response start return a generic 500 and correlation ID. This middleware does not log bodies, query strings or API keys. Disable Uvicorn's separate access log with `--no-access-log` to avoid query-string logging. Logs currently go to the server console; persistent rotation and a diagnostics UI are not implemented.
