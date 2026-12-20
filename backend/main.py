@@ -83,3 +83,16 @@ async def local_content_plan(request: LocalContentRequest):
         return await local_content(request.platform, request.topic, request.audience, request.model)
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         raise HTTPException(502, "Local model unavailable or invalid output")
+
+from local_ai import local_image
+
+@app.post("/local/images/generate")
+async def local_image_generation(request: ImageRequest):
+    try:
+        return await local_image(request.prompt, request.size)
+    except RuntimeError:
+        raise HTTPException(503, "Local checkpoint not configured")
+    except TimeoutError:
+        raise HTTPException(504, "Local job timed out; it may still be running")
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+        raise HTTPException(502, "Local image workflow failed")
