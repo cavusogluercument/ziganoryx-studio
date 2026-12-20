@@ -5,11 +5,13 @@
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis --x64 --publish never"
+    "dist:win": "npm run brand:icon && electron-builder --win nsis --x64 --publish never",
+    "brand:icon": "node scripts/brand-icon.cjs"
   },
   "devDependencies": {
     "electron": "^40.0.0",
-    "electron-builder": "^26.0.0"
+    "electron-builder": "^26.0.0",
+    "sharp": "^0.34.0"
   },
   "productName": "Ziganoryx Studio",
   "build": {
@@ -23,7 +25,8 @@
       "output": "release"
     },
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,
