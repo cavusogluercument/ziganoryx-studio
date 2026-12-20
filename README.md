@@ -147,3 +147,7 @@ Image Studio supports a fixed ComfyUI checkpoint workflow on localhost:8188. Set
 SQLite project metadata is stored in `data/studio.sqlite3` relative to the backend working directory (override with `ZIGANORYX_DB`). The API supports list, create and delete. This is a single-user local prototype; asset persistence and authentication are not implemented yet. Back up the database before deleting or moving it.
 
 Dashboard includes a project manager for creating, listing, viewing metadata and deleting SQLite projects with confirmation. Creative assets are not yet linked to projects.
+
+## Persistent media API
+
+Media bytes and metadata are stored transactionally in SQLite BLOBs (20 MiB per asset). `/media` supports raw PNG, JPEG and MP3 upload and listing; `/media/{id}` supports download and deletion. MIME allowlisting is not full file validation. Frontend migration, project links, quotas and authentication are pending. Keep this prototype local.
