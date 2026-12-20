@@ -191,3 +191,7 @@ Undo and redo retain up to 50 previous parameter states in memory. New edits dis
 ### Canvas overlay layers
 
 Add up to five centered image overlays (2 MiB and 16 megapixels per layer). Visibility, opacity, ordering and removal are included in undo/redo. Export flattens the composition to PNG. Base-image adjustments do not affect overlays. Independent positioning, masks, blend modes and editable project persistence are pending.
+
+### AI background removal (optional)
+
+From backend install `pip install -r requirements-background.txt`. The CPU rembg U2NetP model may download weights on first use. Canvas sends the flattened PNG (10 MiB / 16 megapixel limits) to the local backend and saves the transparent result as a separate media asset. Original canvas remains unchanged. No GPU acceleration or live inference verification yet.
