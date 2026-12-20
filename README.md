@@ -283,3 +283,7 @@ Run `docker compose up --build -d --wait` from the repository root, then open ht
 ### Environment configuration
 
 For Compose, copy `.env.example` to `.env` and edit privately. Native Windows launch inherits process environment variables; it does not parse `.env`. Run `python backend/config_check.py` in that same shell to inspect redacted readiness flags. For a running Compose container use `docker compose exec studio python config_check.py`. These checks verify presence and local file existence only, not provider credentials or model compatibility. Keep secrets outside Git; local data, environment variants and common model weights are ignored.
+
+### Local GPU diagnostics
+
+Run `python backend/gpu_diagnostics.py` for NVIDIA driver and VRAM diagnostics and optional PyTorch CUDA detection. See [Local GPU setup](docs/LOCAL_GPU.md) for native Windows ComfyUI and Ollama configuration. The script is read-only; no GPU software is installed automatically. Live RTX 4060 testing remains pending.
