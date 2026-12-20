@@ -165,3 +165,7 @@ Persistent assets can be assigned to one existing project or unassigned from Med
 ## AI analytics
 
 Dashboard metrics aggregate all recorded generation requests using GET `/analytics`: total, successful, failed, success rate, average latency and engine usage. Empty history shows zero counts and unavailable rates. No billing estimates are provided.
+
+## Local video (experimental)
+
+Set `COMFYUI_VIDEO_WORKFLOW` to an administrator-owned ComfyUI API-format workflow JSON file and `COMFYUI_VIDEO_PROMPT_NODE` to its text prompt node ID. Install the required video model and nodes separately. Motion Studio submits jobs, polls history and previews/downloads MP4 output (50 MiB limit). Duration, camera and ratio are prompt hints only. No bundled workflow, image-to-video, persistent video storage or verified GPU run yet. Keep the API local.
