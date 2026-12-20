@@ -153,3 +153,31 @@ def media_remove(media_id: str):
     if not delete_media(media_id):
         raise HTTPException(404, "Media not found")
     return Response(status_code=204)
+
+from history import record, recent
+from time import monotonic
+from starlette.concurrency import run_in_threadpool
+import logging
+
+_GENERATION_ROUTES = {"/images/generate": ("openai", "image"), "/speech/generate": ("openai", "speech"), "/content/generate": ("openai", "text"), "/local/content/generate": ("ollama", "text"), "/local/images/generate": ("comfyui", "image")}
+
+@app.middleware("http")
+async def generation_history(request: Request, call_next):
+    route = _GENERATION_ROUTES.get(request.url.path) if request.method == "POST" else None
+    if not route:
+        return await call_next(request)
+    start = monotonic()
+    status = "failed"
+    try:
+        response = await call_next(request)
+        status = "succeeded" if 200 <= response.status_code < 300 else "failed"
+        return response
+    finally:
+        try:
+            await run_in_threadpool(record, *route, status, int((monotonic()-start)*1000))
+        except Exception:
+            logging.getLogger(__name__).exception("Generation history write failed")
+
+@app.get("/history")
+def generation_history_list():
+    return recent()
