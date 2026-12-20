@@ -54,3 +54,25 @@ async def motion_download(job):
             if len(data) < 12 or data[4:8] != b"ftyp":
                 raise ValueError("Expected MP4")
             return bytes(data)
+
+
+async def submit_image_motion(image, prompt):
+    path = os.getenv("COMFYUI_I2V_WORKFLOW")
+    prompt_node = os.getenv("COMFYUI_I2V_PROMPT_NODE")
+    image_node = os.getenv("COMFYUI_I2V_IMAGE_NODE")
+    if not all((path, prompt_node, image_node)):
+        raise RuntimeError("Image-to-video workflow is not configured")
+    workflow = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(workflow[prompt_node]["inputs"].get("text"), str) or not isinstance(workflow[image_node]["inputs"].get("image"), str):
+        raise ValueError("Invalid workflow node configuration")
+    from uuid import uuid4
+    filename = str(uuid4()) + ".png"
+    async with httpx.AsyncClient(base_url=BASE, timeout=30, trust_env=False) as client:
+        upload = await client.post("/upload/image", files={"image": (filename, image, "image/png")}, data={"type":"input","overwrite":"false"})
+        upload.raise_for_status()
+        item = upload.json()
+        workflow[image_node]["inputs"]["image"] = "/".join(filter(None, (item.get("subfolder"), item["name"])))
+        workflow[prompt_node]["inputs"]["text"] = prompt
+        response = await client.post("/prompt", json={"prompt":workflow})
+        response.raise_for_status()
+        return {"id":str(UUID(response.json()["prompt_id"]))}
