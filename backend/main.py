@@ -96,3 +96,25 @@ async def local_image_generation(request: ImageRequest):
         raise HTTPException(504, "Local job timed out; it may still be running")
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         raise HTTPException(502, "Local image workflow failed")
+
+from database import list_projects, create_project, delete_project
+
+class ProjectRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    description: str = Field(default="", max_length=2000)
+
+@app.get("/projects")
+def projects():
+    return list_projects()
+
+@app.post("/projects", status_code=201)
+def new_project(request: ProjectRequest):
+    if not request.name.strip():
+        raise HTTPException(422, "Project name is required")
+    return create_project(request.name.strip(), request.description)
+
+@app.delete("/projects/{project_id}", status_code=204)
+def remove_project(project_id: str):
+    if not delete_project(project_id):
+        raise HTTPException(404, "Project not found")
+    return Response(status_code=204)
