@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - '.github/workflows/screenshots.yml'
-      - 'frontend/scripts/screenshots.mjs'
+      - 'frontend/scripts/**'
+      - 'frontend/src/**'
+      - 'backend/**'
 permissions:
   contents: write
 jobs:
@@ -31,6 +33,7 @@ jobs:
           done
           cat /tmp/ziganoryx-api.log /tmp/ziganoryx-ui.log
           exit 1
+      - run: node frontend/scripts/e2e.mjs
       - run: node frontend/scripts/screenshots.mjs
       - uses: actions/upload-artifact@v4
         with:
