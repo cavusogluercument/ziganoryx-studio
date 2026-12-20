@@ -175,3 +175,7 @@ Motion Studio can explicitly save a completed MP4 job to persistent Media Librar
 ## Experimental image-to-video
 
 Configure `COMFYUI_I2V_WORKFLOW`, `COMFYUI_I2V_PROMPT_NODE`, and `COMFYUI_I2V_IMAGE_NODE` with a trusted API-format workflow and compatible installed nodes. Motion Studio accepts a PNG up to 10 MiB and submits it to ComfyUI. Existing polling and MP4 download/save apply. PNG signature checking is not full decoding validation. Uploaded inputs remain in ComfyUI storage; prompts are passed in the request URL and may appear in access logs. No bundled model or verified GPU run yet.
+
+### Video workflow profiles
+
+GET `/motion/profiles` checks the two administrator-configured workflow files and expected input nodes. Optional `COMFYUI_VIDEO_LABEL` and `COMFYUI_I2V_LABEL` identify the workflows in the UI. Configuration checks do not verify installed checkpoints, GPU compatibility or inference. One workflow per mode is supported; switching among multiple models within a mode is not yet implemented.
