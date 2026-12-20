@@ -129,3 +129,7 @@ Shared emerald/charcoal palette, responsive navigation, dashboard hero, accessib
 ## Cloud speech
 
 Voice Studio also supports OpenAI speech generation through `/speech/generate`, with four voice choices, MP3 playback and download. Configure `OPENAI_API_KEY` and optionally `OPENAI_TTS_MODEL` in the backend environment. Audio is AI-generated; requests may incur charges. Live calls remain unverified. Do not expose this prototype publicly without authentication and rate limits.
+
+## AI content drafts
+
+Creator Studio can request editable editorial drafts through `/content/generate` using OpenAI. Configure `OPENAI_API_KEY` and optionally `OPENAI_TEXT_MODEL`. Generation replaces the current draft and may incur charges. Review generated content before publishing. Live provider calls are not verified.
