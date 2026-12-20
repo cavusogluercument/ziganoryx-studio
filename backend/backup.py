@@ -1,5 +1,6 @@
 """Local SQLite backup and verification CLI. Never overwrites a backup."""
 import argparse
+from contextlib import closing
 import os
 import sqlite3
 from pathlib import Path
@@ -7,7 +8,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 def verify(path):
-    with sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         return db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
 
 def backup(source, directory):
@@ -17,9 +18,10 @@ def backup(source, directory):
     target = directory / ("studio-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8] + ".sqlite3")
     temp = target.with_suffix(".tmp")
     try:
-        with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as src:
-            with sqlite3.connect(temp) as dst:
+        with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as src:
+            with closing(sqlite3.connect(temp)) as dst:
                 src.backup(dst)
+                dst.commit()
         if not verify(temp):
             raise RuntimeError("Backup integrity check failed")
         temp.replace(target)
