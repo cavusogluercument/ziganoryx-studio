@@ -207,3 +207,7 @@ Install `pip install -r requirements-upscale.txt` from backend. Configure `ZIGAN
 ### Professional Canvas controls
 
 Saturation, sepia, blur and bottom-centered text/watermark with adjustable font size are included in edit history and flattened PNG exports. Ctrl/Cmd+Z undoes, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redoes outside editable fields. Filters affect the base image; text is drawn above overlays. Independent layer positioning and advanced typography remain pending.
+
+## Real application screenshots
+
+The [Capture studio screenshots workflow](https://github.com/cavusogluercument/ziganoryx-studio/actions/workflows/screenshots.yml) builds the frontend, starts the local backend and captures all nine module views using Chromium at 1440×1000. Successful runs publish PNG files to [docs/screenshots](docs/screenshots/) and attach a downloadable artifact. Screenshots show the actual application without configured paid providers or fabricated generation results. Publication requires Actions write permissions and a successful build.
