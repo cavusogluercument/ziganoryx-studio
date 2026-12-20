@@ -171,3 +171,7 @@ Dashboard metrics aggregate all recorded generation requests using GET `/analyti
 Set `COMFYUI_VIDEO_WORKFLOW` to an administrator-owned ComfyUI API-format workflow JSON file and `COMFYUI_VIDEO_PROMPT_NODE` to its text prompt node ID. Install the required video model and nodes separately. Motion Studio submits jobs, polls history and previews/downloads MP4 output (50 MiB limit). Duration, camera and ratio are prompt hints only. No bundled workflow, image-to-video, persistent video storage or verified GPU run yet. Keep the API local.
 
 Motion Studio can explicitly save a completed MP4 job to persistent Media Library (20 MiB limit; larger videos up to 50 MiB can still be downloaded). Saved videos support existing project assignment and deletion. Repeated saves create separate assets. Image-to-video and model selection remain pending.
+
+## Experimental image-to-video
+
+Configure `COMFYUI_I2V_WORKFLOW`, `COMFYUI_I2V_PROMPT_NODE`, and `COMFYUI_I2V_IMAGE_NODE` with a trusted API-format workflow and compatible installed nodes. Motion Studio accepts a PNG up to 10 MiB and submits it to ComfyUI. Existing polling and MP4 download/save apply. PNG signature checking is not full decoding validation. Uploaded inputs remain in ComfyUI storage; prompts are passed in the request URL and may appear in access logs. No bundled model or verified GPU run yet.
