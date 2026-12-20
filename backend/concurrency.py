@@ -15,7 +15,11 @@ class InferenceLimit:
         self.slots = asyncio.Semaphore(limit)
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"] not in self.routes:
+        path = scope.get("path", "")
+        root = scope.get("root_path", "").rstrip("/")
+        if root and path.startswith(root + "/"):
+            path = path[len(root):]
+        if scope["type"] != "http" or scope["method"] != "POST" or path not in self.routes:
             return await self.app(scope, receive, send)
         if self.slots.locked():
             return await JSONResponse({"detail": "Inference capacity busy; retry later"}, status_code=429, headers={"Retry-After": "5"})(scope, receive, send)
