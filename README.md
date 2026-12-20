@@ -125,3 +125,7 @@ Persistent light/dark theme and backend provider configuration status. API secre
 ## Design system
 
 Shared emerald/charcoal palette, responsive navigation, dashboard hero, accessible focus indicators, reduced-motion support and consistent form styling. Visual regression and accessibility audits remain pending.
+
+## Cloud speech
+
+Voice Studio also supports OpenAI speech generation through `/speech/generate`, with four voice choices, MP3 playback and download. Configure `OPENAI_API_KEY` and optionally `OPENAI_TTS_MODEL` in the backend environment. Audio is AI-generated; requests may incur charges. Live calls remain unverified. Do not expose this prototype publicly without authentication and rate limits.
