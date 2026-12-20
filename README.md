@@ -263,3 +263,7 @@ From `backend`, run `python backup.py` to create a timestamped SQLite snapshot u
 ### Request diagnostics
 
 The API adds a unique `X-Request-ID` to responses and logs route templates, method, status and duration via the Uvicorn error logger. Unexpected errors before response start return a generic 500 and correlation ID. This middleware does not log bodies, query strings or API keys. Disable Uvicorn's separate access log with `--no-access-log` to avoid query-string logging. Logs currently go to the server console; persistent rotation and a diagnostics UI are not implemented.
+
+### Performance controls
+
+Local ESPCN models are cached per scale (up to two models per process); changing the model path reloads that scale. Expensive HTTP inference routes admit at most two simultaneous requests per process, returning 429 with Retry-After when busy. This does not limit queued or detached ComfyUI jobs, nor provide a distributed rate limiter. Generation history has a timestamp index. No measured speedup or GPU benchmark is claimed; ESPCN remains CPU-based.
