@@ -108,3 +108,11 @@ Local ESPCN models are cached per scale (up to two models per process); changing
 
 
 For configuration readiness run `python backend/config_check.py`; for GPU diagnostics run `python backend/gpu_diagnostics.py`. Compose does not currently connect to host Ollama or ComfyUI.
+
+## Documentation
+
+- [User guide](docs/USER_GUIDE.md)
+- [Developer guide](docs/DEVELOPER_GUIDE.md)
+- [API reference](docs/API.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Contributing](CONTRIBUTING.md)
