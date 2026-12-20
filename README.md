@@ -267,3 +267,7 @@ The API adds a unique `X-Request-ID` to responses and logs route templates, meth
 ### Performance controls
 
 Local ESPCN models are cached per scale (up to two models per process); changing the model path reloads that scale. Expensive HTTP inference routes admit at most two simultaneous requests per process, returning 429 with Retry-After when busy. This does not limit queued or detached ComfyUI jobs, nor provide a distributed rate limiter. Generation history has a timestamp index. No measured speedup or GPU benchmark is claimed; ESPCN remains CPU-based.
+
+## Windows quick start
+
+Install Python 3.12 and Node.js 22, clone the repository, then run `powershell -ExecutionPolicy Bypass -File .\\start-studio.ps1` from its root. The launcher creates a backend virtual environment, installs core dependencies, starts both loopback servers, checks readiness, and opens the browser. Press Enter in the launcher to stop its processes. Set provider keys in the parent shell before launch. Optional AI models and dependencies are not installed automatically. Windows runtime verification is pending.
