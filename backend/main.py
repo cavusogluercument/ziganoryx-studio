@@ -198,3 +198,35 @@ from history import analytics
 @app.get("/analytics")
 def generation_analytics():
     return analytics()
+
+from motion import submit_motion, motion_status, motion_download
+
+class MotionRequest(BaseModel):
+    prompt: str = Field(min_length=1, max_length=4000)
+    ratio: Literal["16:9","9:16","1:1"] = "16:9"
+    duration: Literal[5,10] = 5
+    camera: Literal["Static","Pan","Tilt","Dolly","Orbit"] = "Static"
+
+@app.post("/motion/jobs", status_code=202)
+async def motion_submit(request: MotionRequest):
+    try:
+        return await submit_motion(request.prompt, request.ratio, request.duration, request.camera)
+    except RuntimeError:
+        raise HTTPException(503, "Video workflow is not configured")
+    except (ValueError, KeyError, OSError, httpx.HTTPError):
+        raise HTTPException(502, "Video workflow submission failed")
+
+@app.get("/motion/jobs/{job}")
+async def motion_job(job: str):
+    try:
+        state = await motion_status(job)
+        return {"status": state["status"]}
+    except (ValueError, KeyError, httpx.HTTPError):
+        raise HTTPException(502, "Video status unavailable")
+
+@app.get("/motion/jobs/{job}/video")
+async def motion_video(job: str):
+    try:
+        return Response(await motion_download(job), media_type="video/mp4", headers={"X-Content-Type-Options":"nosniff"})
+    except (ValueError, KeyError, httpx.HTTPError):
+        raise HTTPException(502, "Video unavailable")
