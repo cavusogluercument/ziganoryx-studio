@@ -53,6 +53,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "docs: capture real studio screenshots"
             git fetch origin main
-            git rebase origin/main
+            git rebase -X theirs origin/main
             git push origin HEAD:main
           fi
