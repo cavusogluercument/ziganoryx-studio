@@ -1,3 +1,5 @@
+<p align="center"><img src="frontend/public/brand.svg" width="96" alt="Ziganoryx Studio logo"></p>
+
 # Ziganoryx Studio
 
 > Beyond the Peaks of Imagination.
@@ -299,3 +301,5 @@ On Windows, run `npm install` and `npm run dist:win` inside `desktop` to build a
 ### Distribution verification
 
 Verified CI runs: [backend and frontend](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50574023881), [Docker smoke](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50574237813), [core dependency audit](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50574071720). The first E2E run failed on a missing Playwright API base URL; a correction was committed and requires a fresh passing run. Windows installer and live GPU validation remain pending. These checks do not establish production security or optional dependency safety.
+
+See [Brand identity](docs/BRAND.md) for the studio mark and palette.
