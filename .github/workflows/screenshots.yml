@@ -6,7 +6,12 @@ on:
       - '.github/workflows/screenshots.yml'
       - 'frontend/scripts/**'
       - 'frontend/src/**'
+      - 'frontend/public/**'
+      - 'frontend/index.html'
       - 'backend/**'
+concurrency:
+  group: studio-screenshots-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
