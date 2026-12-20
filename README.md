@@ -271,3 +271,7 @@ Local ESPCN models are cached per scale (up to two models per process); changing
 ## Windows quick start
 
 Install Python 3.12 and Node.js 22, clone the repository, then run `powershell -ExecutionPolicy Bypass -File .\\start-studio.ps1` from its root. The launcher creates a backend virtual environment, installs core dependencies, starts both loopback servers, checks readiness, and opens the browser. Press Enter in the launcher to stop its processes. Set provider keys in the parent shell before launch. Optional AI models and dependencies are not installed automatically. Windows runtime verification is pending.
+
+## Docker local deployment
+
+Build with `docker build -t ziganoryx-studio:local .` and run with `docker run --rm -p 127.0.0.1:8000:8000 -v ziganoryx-data:/data ziganoryx-studio:local`. Open http://127.0.0.1:8000. The image serves the compiled frontend and API from one port and runs as a non-root user. Pass cloud provider credentials through runtime environment variables, never build arguments. Local ComfyUI/Ollama loopback endpoints inside the container do not reach host services; GPU and host integration are not yet supported. Docker build and runtime verification are pending. Do not publish the port on public interfaces.
