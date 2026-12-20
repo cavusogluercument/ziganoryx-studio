@@ -211,3 +211,43 @@ Saturation, sepia, blur and bottom-centered text/watermark with adjustable font 
 ## Real application screenshots
 
 The [Capture studio screenshots workflow](https://github.com/cavusogluercument/ziganoryx-studio/actions/workflows/screenshots.yml) builds the frontend, starts the local backend and captures all nine module views using Chromium at 1440×1000. Successful runs publish PNG files to [docs/screenshots](docs/screenshots/) and attach a downloadable artifact. Screenshots show the actual application without configured paid providers or fabricated generation results. Publication requires Actions write permissions and a successful build.
+
+## Studio screenshot gallery
+
+[Download the verified first screenshot capture (9 PNG files)](https://github.com/cavusogluercument/ziganoryx-studio/actions/runs/50573542025/artifacts/17344805417).
+
+### Dashboard
+
+![Dashboard](docs/screenshots/01-dashboard.png)
+
+### Image Studio
+
+![Image Studio](docs/screenshots/02-image-studio.png)
+
+### Motion Studio
+
+![Motion Studio](docs/screenshots/03-motion-studio.png)
+
+### Canvas Studio
+
+![Canvas Studio](docs/screenshots/04-canvas-studio.png)
+
+### Voice Studio
+
+![Voice Studio](docs/screenshots/05-voice-studio.png)
+
+### Creator Studio
+
+![Creator Studio](docs/screenshots/06-creator-studio.png)
+
+### Media Library
+
+![Media Library](docs/screenshots/07-media-library.png)
+
+### Local AI
+
+![Local AI](docs/screenshots/08-local-ai.png)
+
+### Settings
+
+![Settings](docs/screenshots/09-settings.png)
