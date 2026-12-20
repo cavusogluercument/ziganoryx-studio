@@ -101,3 +101,7 @@ The image workspace calls the local FastAPI backend. Set `OPENAI_API_KEY` in the
 ## Motion workspace
 
 Prepare a video brief with scene prompt, aspect ratio, duration and camera movement. Export the brief as JSON. Video rendering is not connected yet.
+
+## Canvas workspace
+
+Local PNG/JPEG/WebP editing with rotation, brightness, contrast, grayscale, reset and PNG export. Files stay in the browser. Input limit: 20 MB; output dimensions capped at 4096 pixels per side. Cropping and AI editing are planned. Browser verification is pending.
