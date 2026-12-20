@@ -251,3 +251,7 @@ The [Capture studio screenshots workflow](https://github.com/cavusogluercument/z
 ### Settings
 
 ![Settings](docs/screenshots/09-settings.png)
+
+### Local security boundary
+
+The API is intended for loopback-only single-user use. Host and browser mutation Origin checks restrict the default local ports 5173 and 8000; custom deployments need explicit configuration changes. Media uploads check basic file signatures, not complete decoding or malware scanning. These controls are not authentication; do not expose the backend to the internet. Responses disable caching and MIME sniffing.
