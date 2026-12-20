@@ -312,3 +312,24 @@ async def canvas_ai_edit(request: Request):
         raise HTTPException(503, "Image provider not configured")
     except httpx.HTTPError:
         raise HTTPException(502, "Image edit provider failed")
+
+from upscale import upscale
+
+@app.post("/canvas/upscale")
+async def canvas_upscale(request: Request, factor: int = 2):
+    if factor not in (2, 4):
+        raise HTTPException(422, "Factor must be 2 or 4")
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > 10 * 1024 * 1024:
+            raise HTTPException(413, "Image exceeds 10 MiB")
+        data.extend(chunk)
+    try:
+        result = await run_in_threadpool(upscale, bytes(data), factor)
+        return Response(result, media_type="image/png")
+    except (ImportError, RuntimeError):
+        raise HTTPException(503, "Install upscale dependencies and configure model")
+    except (ValueError, OSError):
+        raise HTTPException(422, "Invalid image or output size")
+    except Exception:
+        raise HTTPException(502, "Super resolution inference failed")
