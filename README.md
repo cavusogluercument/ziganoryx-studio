@@ -291,3 +291,7 @@ Run `python backend/gpu_diagnostics.py` for NVIDIA driver and VRAM diagnostics a
 ### Desktop preview
 
 Start the Compose deployment first (`docker compose up --build -d --wait`). Then run `cd desktop`, `npm install`, and `npm start`. The Electron shell opens the local studio at port 8000 in a dedicated window, with Node integration disabled, sandbox enabled and external navigation blocked. This is a desktop preview, not a standalone backend or installer. Desktop runtime and media permission behavior remain unverified.
+
+### Windows installer preview
+
+On Windows, run `npm install` and `npm run dist:win` inside `desktop` to build an x64 NSIS installer in `desktop/release`. The Windows installer workflow also uploads the EXE as an Actions artifact when successful. It installs the Electron shell and creates shortcuts, not Docker, the backend or AI models. Start the Compose studio separately before launching. Preview installers are unsigned; Windows may show a reputation warning. Build and installation validation are pending.
