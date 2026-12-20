@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Studio local state and secrets
+.env.*
+!.env.example
+node_modules/
+data/
+*.sqlite3
+*.sqlite3-*
+*.pb
+*.safetensors
