@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'desktop/**'
+      - 'frontend/public/brand.svg'
       - '.github/workflows/windows-installer.yml'
 permissions:
   contents: read
