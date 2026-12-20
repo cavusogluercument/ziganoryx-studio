@@ -121,3 +121,7 @@ Check Ollama on localhost:11434 and ComfyUI on localhost:8188 from the backend h
 ## Settings
 
 Persistent light/dark theme and backend provider configuration status. API secrets remain in backend environment variables. A configured key is not proof of successful authentication. Language selection and model switching are planned.
+
+## Design system
+
+Shared emerald/charcoal palette, responsive navigation, dashboard hero, accessible focus indicators, reduced-motion support and consistent form styling. Visual regression and accessibility audits remain pending.
