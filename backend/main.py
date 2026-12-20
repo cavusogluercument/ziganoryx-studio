@@ -118,3 +118,38 @@ def remove_project(project_id: str):
     if not delete_project(project_id):
         raise HTTPException(404, "Project not found")
     return Response(status_code=204)
+
+from media import save_media, list_media, get_media, delete_media
+from fastapi import Request
+
+@app.get("/media")
+def media_list():
+    return list_media()
+
+@app.post("/media", status_code=201)
+async def media_upload(request: Request, name: str = "asset"):
+    mime = request.headers.get("content-type", "").split(";")[0]
+    if mime not in ("image/png", "image/jpeg", "audio/mpeg"):
+        raise HTTPException(415, "Unsupported media type")
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > 20 * 1024 * 1024:
+            raise HTTPException(413, "Media exceeds 20 MiB")
+        data.extend(chunk)
+    if not data or len(name) > 200:
+        raise HTTPException(422, "Invalid media")
+    from starlette.concurrency import run_in_threadpool
+    return await run_in_threadpool(save_media, name, mime, bytes(data))
+
+@app.get("/media/{media_id}")
+def media_download(media_id: str):
+    item = get_media(media_id)
+    if not item:
+        raise HTTPException(404, "Media not found")
+    return Response(item["content"], media_type=item["mime"], headers={"X-Content-Type-Options": "nosniff", "Content-Disposition": "attachment"})
+
+@app.delete("/media/{media_id}", status_code=204)
+def media_remove(media_id: str):
+    if not delete_media(media_id):
+        raise HTTPException(404, "Media not found")
+    return Response(status_code=204)
