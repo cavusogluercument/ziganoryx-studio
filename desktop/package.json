@@ -1,0 +1,40 @@
+{
+  "name": "ziganoryx-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "npm run brand:icon && electron-builder --win nsis --x64 --publish never",
+    "brand:icon": "node scripts/brand-icon.cjs"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0",
+    "sharp": "^0.34.0"
+  },
+  "productName": "Ziganoryx Studio",
+  "build": {
+    "appId": "com.ziganoryx.studio",
+    "productName": "Ziganoryx Studio",
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "Ziganoryx-Studio-${version}-Setup.${ext}"
+    }
+  }
+}

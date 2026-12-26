@@ -1,0 +1,7 @@
+import {useState} from 'react';
+type Provider={id:string;configured:boolean;capabilities:string[]};
+export default function Settings({light,onTheme}:{light:boolean;onTheme:(value:boolean)=>void}){
+ const [providers,setProviders]=useState<Provider[]>([]);const [status,setStatus]=useState('Not checked');const [busy,setBusy]=useState(false);
+ async function check(){setBusy(true);try{const r=await fetch('/api/providers');if(!r.ok)throw new Error('Backend unavailable');setProviders(await r.json());setStatus('Connection successful')}catch{setProviders([]);setStatus('Unable to connect to backend')}finally{setBusy(false)}}
+ return <section><h2>Appearance</h2><label>Theme <select value={light?'light':'dark'} onChange={e=>onTheme(e.target.value==='light')}><option value="dark">Dark</option><option value="light">Light</option></select></label><h2>AI providers</h2><p>API keys are configured in the backend environment, never in browser storage.</p><button disabled={busy} onClick={check}>{busy?'Checking…':'Check providers'}</button><p role="status">{status}</p>{providers.map(p=><article className="tile" key={p.id}><strong>{p.id}</strong><p>{p.configured?'Key configured (not validated)':'Not configured'}</p><small>{p.capabilities.join(', ')}</small></article>)}<h2>About</h2><p>Ziganoryx Studio · v0.1.0 Alpha</p><p>Beyond the Peaks of Imagination.</p></section>
+}
